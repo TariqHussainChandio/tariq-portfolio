@@ -1,23 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/browser";
+import { completeEmailLink } from "../_components/email-link";
+
+type State = { kind: "checking" } | { kind: "ready" } | { kind: "invalid"; message: string };
 
 export default function ResetPasswordPage() {
   const router = useRouter();
-  const [ready, setReady] = useState(false);
+  const [state, setState] = useState<State>({ kind: "checking" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // The email link signs the user in (the client exchanges the ?code= in the URL for a session).
   useEffect(() => {
-    const supabase = supabaseBrowser();
-    supabase.auth.getSession().then(({ data }) => data.session && setReady(true));
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session && (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN")) setReady(true);
-    });
-    return () => sub.subscription.unsubscribe();
+    (async () => {
+      const result = await completeEmailLink();
+      if (result.error) return setState({ kind: "invalid", message: result.error });
+      const { data } = await supabaseBrowser().auth.getSession();
+      setState(
+        data.session
+          ? { kind: "ready" }
+          : { kind: "invalid", message: "This reset link is invalid or has expired. Request a new one." },
+      );
+    })();
   }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -32,8 +39,19 @@ export default function ResetPasswordPage() {
     router.replace("/admin");
   }
 
-  if (!ready) {
-    return <p className="font-mono text-sm text-muted">Verifying reset link… If nothing happens, request a new link from the sign-in page.</p>;
+  if (state.kind === "checking") {
+    return <p className="font-mono text-sm text-muted">verifying reset link…</p>;
+  }
+
+  if (state.kind === "invalid") {
+    return (
+      <div className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-surface p-6">
+        <p className="font-mono text-sm text-danger">✗ {state.message}</p>
+        <Link href="/admin/login" className="btn btn-ghost w-full">
+          back to sign in
+        </Link>
+      </div>
+    );
   }
 
   return (

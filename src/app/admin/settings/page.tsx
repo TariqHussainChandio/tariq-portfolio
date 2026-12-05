@@ -28,7 +28,7 @@ function ChangeEmail({ currentEmail, pendingEmail }: { currentEmail: string; pen
     setBusy(true);
     const { error } = await supabaseBrowser().auth.updateUser(
       { email },
-      { emailRedirectTo: `${window.location.origin}/admin/settings` },
+      { emailRedirectTo: `${window.location.origin}/admin/confirm-email` },
     );
     setBusy(false);
     setMsg(

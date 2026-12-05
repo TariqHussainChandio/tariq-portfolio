@@ -6,7 +6,7 @@ import { createContext, use, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 
-const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/reset-password"];
+const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/reset-password", "/admin/confirm-email"];
 
 const links = [
   { href: "/admin", label: "dashboard" },
