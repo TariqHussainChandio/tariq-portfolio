@@ -83,7 +83,7 @@ export default async function HomePage() {
       {/* Certificates */}
       {certificates.length > 0 && (
         <section className="mx-auto max-w-5xl px-5 py-16">
-          <SectionHeading cmd="ls ./certificates | head -3" title="Recent certificates" />
+          <SectionHeading cmd="ls ./certificates | head -3" title="Certificates" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {certificates.slice(0, 3).map((c) => (
               <CertificateCard key={c.id} cert={c} />

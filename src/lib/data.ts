@@ -52,8 +52,7 @@ export async function getCertificates(): Promise<Certificate[]> {
     .from("certificates")
     .select("*")
     .eq("published", true)
-    .order("sort_order")
-    .order("issued_on", { ascending: false, nullsFirst: false });
+    .order("created_at", { ascending: true });
   if (error) throw error;
   return data as Certificate[];
 }
