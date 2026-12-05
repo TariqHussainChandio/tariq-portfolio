@@ -91,6 +91,17 @@ export function CrudManager({ table, title, fields, titleField, subtitle, folder
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!editing) return;
+    // Browsers can't mark uploads as required, so check every required field here.
+    const missing = fields.filter((f) => {
+      if (!f.required) return false;
+      const v = editing[f.name];
+      return v == null || (typeof v === "string" && v.trim() === "") || (Array.isArray(v) && v.length === 0);
+    });
+    if (missing.length) {
+      setError(`Please fill in: ${missing.map((f) => f.label).join(", ")}`);
+      window.scrollTo({ top: 0 });
+      return;
+    }
     setSaving(true);
     setError(null);
     const payload: Record<string, unknown> = {};
@@ -280,7 +291,7 @@ function FieldInput({ field, value, onChange, folder }: { field: FieldDef; value
     case "date":
       return <input type="date" className="input" required={field.required} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value || null)} />;
     case "url":
-      return <input type="url" className="input" placeholder="https://" value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} />;
+      return <input type="url" className="input" placeholder="https://" required={field.required} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} />;
     case "tags":
       return (
         <input

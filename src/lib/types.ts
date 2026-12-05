@@ -40,9 +40,9 @@ export type Certificate = {
   issued_on: string | null;
   expires_on: string | null;
   credential_id: string | null;
-  credential_url: string | null;
-  file_path: string | null;
-  thumbnail_path: string | null;
+  credential_url: string;
+  file_path: string;
+  thumbnail_path: string;
   description: string;
   published: boolean;
   sort_order: number;
