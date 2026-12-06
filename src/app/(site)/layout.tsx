@@ -1,4 +1,5 @@
 import { getProfile } from "@/lib/data";
+import { fileUrl } from "@/lib/env";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { BackgroundDecor } from "@/components/site/background";
@@ -16,7 +17,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <ScrollProgress />
       <BackgroundDecor />
       <div className="flex min-h-screen flex-col">
-        <Navbar name={profile.full_name} />
+        <Navbar name={profile.full_name} avatar={fileUrl(profile.avatar_path)} />
         <main id="main" className="flex-1">
           {children}
         </main>

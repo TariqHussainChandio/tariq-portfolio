@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -18,7 +19,7 @@ function initials(name: string) {
     .join("");
 }
 
-export function Navbar({ name }: { name: string }) {
+export function Navbar({ name, avatar }: { name: string; avatar?: string | null }) {
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -59,12 +60,18 @@ export function Navbar({ name }: { name: string }) {
           )}
         >
           <Link href="/" className="group flex shrink-0 items-center gap-2.5 rounded-lg font-semibold tracking-tight">
-            <span
-              aria-hidden
-              className="grid size-8 place-items-center rounded-lg bg-linear-to-br from-blue-600 to-sky-600 text-xs font-bold text-white shadow-md shadow-blue-600/30 transition-transform group-hover:rotate-[-6deg] group-hover:scale-105"
-            >
-              {initials(name)}
-            </span>
+            {avatar ? (
+              <span className="relative size-8 overflow-hidden rounded-full bg-surface-2 shadow-md shadow-blue-600/30 ring-2 ring-accent/50 transition-transform group-hover:scale-105">
+                <Image src={avatar} alt="" fill sizes="32px" className="object-cover" />
+              </span>
+            ) : (
+              <span
+                aria-hidden
+                className="grid size-8 place-items-center rounded-lg bg-linear-to-br from-blue-600 to-sky-600 text-xs font-bold text-white shadow-md shadow-blue-600/30 transition-transform group-hover:rotate-[-6deg] group-hover:scale-105"
+              >
+                {initials(name)}
+              </span>
+            )}
             <span>{name}</span>
           </Link>
 
