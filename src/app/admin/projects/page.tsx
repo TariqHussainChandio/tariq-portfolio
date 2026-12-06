@@ -11,10 +11,9 @@ export default function AdminProjectsPage() {
       titleField="title"
       slugFrom="title"
       subtitle={(r) => `/${r.slug} · ${((r.tech_stack as string[]) ?? []).join(", ")}${r.featured ? " · ★ featured" : ""}`}
-      order={[{ column: "sort_order" }, { column: "created_at", ascending: false }]}
+      order={[{ column: "started_on" }, { column: "created_at" }]}
       fields={[
         { name: "title", label: "title", type: "text", required: true },
-    
         { name: "summary", label: "short summary (shown on cards)", type: "textarea" },
         { name: "tech_stack", label: "tech stack (comma separated)", type: "tags" },
         { name: "repo_url", label: "source code URL", type: "url" },
@@ -23,8 +22,6 @@ export default function AdminProjectsPage() {
         { name: "finished_on", label: "finished (empty = ongoing)", type: "date" },
         { name: "cover_path", label: "cover image", type: "file", accept: "image/*" },
         { name: "gallery_paths", label: "screenshots", type: "gallery" },
-        
-        { name: "sort_order", label: "sort order (lower = first)", type: "number" },
         { name: "featured", label: "featured on home page", type: "boolean" },
         { name: "published", label: "published (visible on site)", type: "boolean" },
       ]}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 import type { Profile, Socials } from "@/lib/types";
 import { revalidateContent } from "../actions";
+import { AvatarInput } from "../_components/avatar-input";
 import { FileInput } from "../_components/file-input";
 import { removeFiles } from "../_components/upload";
 
@@ -75,7 +76,7 @@ export default function AdminProfilePage() {
         </label>
         <div className="sm:col-span-2">
           <span className="mb-1.5 block font-mono text-xs text-muted">profile photo</span>
-          <FileInput value={profile.avatar_path} onChange={(p) => set("avatar_path", p)} folder="profile" accept="image/*" />
+          <AvatarInput value={profile.avatar_path} onChange={(p) => set("avatar_path", p)} folder="profile" />
         </div>
         <div className="sm:col-span-2">
           <span className="mb-1.5 block font-mono text-xs text-muted">resume / CV (PDF)</span>

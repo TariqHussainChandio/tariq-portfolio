@@ -53,7 +53,7 @@ function emptyRecord(fields: FieldDef[], defaults: Record<string, unknown> = {})
   return { ...r, ...defaults };
 }
 
-export function CrudManager({ table, title, fields, titleField, subtitle, folder, order = [{ column: "sort_order" }], defaults, slugFrom }: Props) {
+export function CrudManager({ table, title, fields, titleField, subtitle, folder, order = [{ column: "created_at" }], defaults, slugFrom }: Props) {
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Record<string, unknown> | null>(null);

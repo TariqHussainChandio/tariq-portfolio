@@ -28,7 +28,6 @@ export default function AdminTimelinePage() {
         { name: "start_date", label: "start date", type: "date", required: true },
         { name: "end_date", label: "end date (empty = present)", type: "date" },
         { name: "description", label: "description", type: "textarea", help: "optional, shown on the timeline card" },
-        { name: "sort_order", label: "sort order", type: "number" },
         { name: "published", label: "published", type: "boolean" },
       ]}
     />

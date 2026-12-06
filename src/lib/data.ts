@@ -26,8 +26,8 @@ export async function getProjects(): Promise<Project[]> {
     .from("projects")
     .select("*")
     .eq("published", true)
-    .order("sort_order")
-    .order("created_at", { ascending: false });
+    .order("started_on") // oldest first; projects without a date go last
+    .order("created_at");
   if (error) throw error;
   return data as Project[];
 }
@@ -56,7 +56,6 @@ export async function getSkills(): Promise<Skill[]> {
     .from("skills")
     .select("*")
     .eq("published", true)
-    .order("sort_order")
     .order("name");
   if (error) throw error;
   return data as Skill[];
@@ -69,7 +68,6 @@ export async function getTimeline(): Promise<TimelineItem[]> {
     .from("timeline")
     .select("*")
     .eq("published", true)
-    .order("sort_order")
     .order("start_date", { ascending: false });
   if (error) throw error;
   return data as TimelineItem[];

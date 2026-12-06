@@ -124,12 +124,12 @@ function Timeline({ title, icon: Icon, items }: { title: string; icon: typeof Br
               <Icon className="size-4" aria-hidden />
             </span>
             <div className="card p-5">
-              <p className="font-mono text-xs font-medium text-accent">{formatRange(t.start_date, t.end_date)}</p>
-              <h3 className="mt-1.5 text-lg font-semibold tracking-tight">{t.title}</h3>
-              <p className="text-sm font-medium text-fg-soft">
+              <h3 className="text-lg font-semibold tracking-tight">{t.title}</h3>
+              <p className="mt-0.5 text-sm font-medium text-fg-soft">
                 {t.organization}
                 {t.location && <span className="text-muted"> · {t.location}</span>}
               </p>
+              <p className="mt-1.5 font-mono text-xs font-medium text-accent">{formatRange(t.start_date, t.end_date)}</p>
               {t.description && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted">{t.description}</p>}
             </div>
           </StaggerItem>

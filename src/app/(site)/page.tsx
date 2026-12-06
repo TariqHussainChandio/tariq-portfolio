@@ -12,7 +12,7 @@ import { SocialLinks } from "@/components/social-links";
 import { ContactCta } from "@/components/contact-cta";
 import { HeroPhoto } from "@/components/home/hero-client";
 
-type Highlight = { icon: LucideIcon; label: string; value: string; detail?: string };
+type Highlight = { icon: LucideIcon; label: string; value: string; details?: string[] };
 
 const year = (date: string | null) => (date ? date.slice(0, 4) : "Present");
 
@@ -38,16 +38,16 @@ export default async function HomePage() {
       icon: Briefcase,
       label: "Experience",
       value: work.title,
-      detail: `${work.organization} · ${year(work.start_date)} – ${year(work.end_date)}`,
+      details: [work.organization, `${year(work.start_date)} – ${year(work.end_date)}`],
     },
     !work &&
       education && {
         icon: GraduationCap,
         label: "Education",
         value: education.title,
-        detail: `${education.organization} · ${year(education.start_date)} – ${year(education.end_date)}`,
+        details: [education.organization, `${year(education.start_date)} – ${year(education.end_date)}`],
       },
-    latestCert && { icon: Award, label: "Latest certification", value: latestCert.title, detail: latestCert.issuer },
+    latestCert && { icon: Award, label: "Latest certification", value: latestCert.title, details: [latestCert.issuer] },
     profile.location && { icon: MapPin, label: "Based in", value: profile.location },
   ].filter(Boolean) as Highlight[];
 
@@ -113,7 +113,7 @@ export default async function HomePage() {
       {highlights.length > 0 && (
         <Container>
           <Stagger as="ul" className="card grid divide-y divide-border sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0">
-            {highlights.map(({ icon: Icon, label, value, detail }) => (
+            {highlights.map(({ icon: Icon, label, value, details }) => (
               <StaggerItem as="li" key={label} className="flex gap-4 p-6">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent-soft text-accent">
                   <Icon className="size-5" aria-hidden />
@@ -121,7 +121,11 @@ export default async function HomePage() {
                 <div className="min-w-0">
                   <p className="text-xs font-medium uppercase tracking-wider text-muted">{label}</p>
                   <p className="mt-1 font-semibold leading-snug">{value}</p>
-                  {detail && <p className="mt-0.5 text-sm text-muted">{detail}</p>}
+                  {details?.map((d) => (
+                    <p key={d} className="mt-0.5 text-sm text-muted">
+                      {d}
+                    </p>
+                  ))}
                 </div>
               </StaggerItem>
             ))}
