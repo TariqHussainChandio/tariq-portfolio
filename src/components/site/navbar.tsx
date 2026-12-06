@@ -23,11 +23,18 @@ export function Navbar({ name, avatar }: { name: string; avatar?: string | null 
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 16));
+  // Scrolling down hides the header, scrolling up brings it back; it always shows near the top.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setScrolled(y > 16);
+    const delta = y - scrollY.getPrevious()!;
+    if (y < 80 || delta < -4) setHidden(false);
+    else if (delta > 4) setHidden(true);
+  });
 
   // Drawer: focus the close button, lock page scroll, close on Escape, and return focus on close.
   useEffect(() => {
@@ -49,7 +56,8 @@ export function Navbar({ name, avatar }: { name: string; avatar?: string | null 
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
+          "sticky top-0 z-40 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow,transform] duration-300",
+          hidden && !open && "-translate-y-full",
           scrolled ? "border-border/70 bg-bg/75 shadow-[0_8px_30px_-20px_rgb(0_0_0/0.35)]" : "border-transparent bg-bg/30",
         )}
       >
