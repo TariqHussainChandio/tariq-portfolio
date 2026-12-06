@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Award, Briefcase, Download, GraduationCap, Mail, MapPin, type LucideIcon } from "lucide-react";
+import { ArrowRight, Award, Briefcase, Download, GraduationCap, FolderGit2, Mail, type LucideIcon } from "lucide-react";
 import { getCertificates, getProfile, getProjects, getSkills, getTimeline } from "@/lib/data";
 import { fileUrl } from "@/lib/env";
 import { tidyCase } from "@/lib/format";
@@ -8,7 +8,6 @@ import { Stagger, StaggerItem } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
 import { CertificateCard } from "@/components/certificate-card";
 import { SkillsSection } from "@/components/skills-section";
-import { SocialLinks } from "@/components/social-links";
 import { ContactCta } from "@/components/contact-cta";
 import { HeroPhoto } from "@/components/home/hero-client";
 
@@ -32,6 +31,7 @@ export default async function HomePage() {
   // "At a glance" facts, all from real data: current role or education, latest certificate, location.
   const work = timeline.find((t) => t.kind === "work");
   const education = timeline.find((t) => t.kind === "education");
+  const latestProject = projects.at(-1); // projects come oldest first
   const latestCert = certificates.at(-1); // certificates come oldest first
   const highlights = [
     work && {
@@ -47,8 +47,8 @@ export default async function HomePage() {
         value: education.title,
         details: [education.organization, `${year(education.start_date)} – ${year(education.end_date)}`],
       },
+    latestProject && { icon: FolderGit2, label: "Latest project", value: latestProject.title, details: latestProject.tech_stack.slice(0, 3) },
     latestCert && { icon: Award, label: "Latest certification", value: latestCert.title, details: [latestCert.issuer] },
-    profile.location && { icon: MapPin, label: "Based in", value: profile.location },
   ].filter(Boolean) as Highlight[];
 
   const viewAll = (href: string) => (
@@ -96,9 +96,6 @@ export default async function HomePage() {
                   <Download className="size-4" aria-hidden /> Download Resume
                 </a>
               )}
-            </div>
-            <div className="fade-up mt-6 flex justify-center lg:justify-start" style={{ "--delay": "300ms" } as React.CSSProperties}>
-              <SocialLinks socials={profile.socials} email={profile.public_email} className="-ml-2" />
             </div>
           </div>
           {avatar && (
