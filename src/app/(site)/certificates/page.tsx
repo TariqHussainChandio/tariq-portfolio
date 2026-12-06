@@ -1,25 +1,35 @@
-import type { Metadata } from "next";
+import { Award } from "lucide-react";
 import { getCertificates } from "@/lib/data";
-import { CertificateCard, EmptyState, SectionHeading } from "@/components/cards";
+import { pageMetadata } from "@/lib/seo";
+import { EmptyState, Section } from "@/components/ui";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { CertificateCard } from "@/components/certificate-card";
 
-export const metadata: Metadata = { title: "Certificates" };
+export const metadata = pageMetadata({
+  title: "Certificates",
+  description: "Courses, certifications and credentials earned by Tariq Hussain.",
+  path: "/certificates",
+});
 
 export default async function CertificatesPage() {
   const certificates = await getCertificates();
   return (
-    <section className="mx-auto max-w-5xl px-5 py-16">
-      <SectionHeading cmd="ls ./certificates" title="Certificates">
-        Courses, certifications and credentials I&apos;ve earned.
-      </SectionHeading>
+    <Section title="Certificates" headingAs="h1" description={<>Courses, certifications and credentials I&apos;ve earned.</>}>
       {certificates.length ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger as="ul" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {certificates.map((c) => (
-            <CertificateCard key={c.id} cert={c} />
+            <StaggerItem as="li" key={c.id}>
+              <CertificateCard cert={c} />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       ) : (
-        <EmptyState>No certificates published yet.</EmptyState>
+        <Reveal>
+          <EmptyState icon={Award} title="Certificates coming soon">
+            No certificates published yet.
+          </EmptyState>
+        </Reveal>
       )}
-    </section>
+    </Section>
   );
 }

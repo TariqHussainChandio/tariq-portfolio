@@ -30,8 +30,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <p className="font-mono text-sm text-accent">$ status</p>
-      <h1 className="mt-1 font-mono text-2xl font-semibold">Dashboard</h1>
+      <h1 className="font-mono text-2xl font-semibold">Dashboard</h1>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tables.map((t) => (
           <Link key={t.table} href={t.href} className="rounded-xl border border-border bg-surface p-5 transition hover:border-accent/60">

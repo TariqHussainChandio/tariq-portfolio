@@ -1,14 +1,17 @@
 import "server-only";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/env";
 
-/** Anonymous client for public, cacheable reads. Never touches cookies. */
+let publicClient: SupabaseClient | undefined;
+
+/** Anonymous client for public, cacheable reads. Never touches cookies, so one instance is shared. */
 export function supabasePublic() {
-  return createClient(SUPABASE_URL, SUPABASE_KEY, {
+  publicClient ??= createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  return publicClient;
 }
 
 /** Request-scoped client carrying the signed-in user's session (server actions only). */

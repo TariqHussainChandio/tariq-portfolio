@@ -1,7 +1,8 @@
 import type { SVGProps } from "react";
 
+// Brand icons (lucide-react no longer ships brand logos). UI icons come from lucide-react.
 type P = SVGProps<SVGSVGElement>;
-const base = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const base = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
 export const GithubIcon = (p: P) => (
   <svg {...base} {...p}>
@@ -30,33 +31,11 @@ export const YoutubeIcon = (p: P) => (
     <path d="m10 9 5 3-5 3z" />
   </svg>
 );
-export const ExternalIcon = (p: P) => (
-  <svg {...base} {...p}>
-    <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-  </svg>
-);
-export const MailIcon = (p: P) => (
-  <svg {...base} {...p}>
-    <rect x="2" y="4" width="20" height="16" rx="2" />
-    <path d="m22 6-10 7L2 6" />
-  </svg>
-);
-export const FileIcon = (p: P) => (
-  <svg {...base} {...p}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-    <path d="M14 2v6h6M9 13h6M9 17h6" />
-  </svg>
-);
-export const ArrowRightIcon = (p: P) => (
-  <svg {...base} {...p}>
-    <path d="M5 12h14M12 5l7 7-7 7" />
-  </svg>
-);
 
 export const socialIcons = {
-  github: GithubIcon,
-  linkedin: LinkedinIcon,
-  twitter: TwitterIcon,
-  website: GlobeIcon,
-  youtube: YoutubeIcon,
+  github: { icon: GithubIcon, label: "GitHub" },
+  linkedin: { icon: LinkedinIcon, label: "LinkedIn" },
+  twitter: { icon: TwitterIcon, label: "X (Twitter)" },
+  website: { icon: GlobeIcon, label: "Website" },
+  youtube: { icon: YoutubeIcon, label: "YouTube" },
 } as const;

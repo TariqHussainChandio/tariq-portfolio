@@ -111,6 +111,10 @@ export function CrudManager({ table, title, fields, titleField, subtitle, folder
       if (v === "" && !f.required) v = null;
       payload[f.name] = v;
     }
+    // A slug without its own form field is generated from the title (and kept when editing).
+    if (slugFrom && !fields.some((f) => f.name === "slug")) {
+      payload.slug = (editing.slug as string) || slugify(String(payload[slugFrom] ?? ""));
+    }
     const supabase = supabaseBrowser();
     const { error } = editing.id
       ? await supabase.from(table).update(payload).eq("id", editing.id as string)

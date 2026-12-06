@@ -38,10 +38,7 @@ export default function LoginPage() {
 
   return (
     <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-surface p-6">
-      <div>
-        <p className="font-mono text-sm text-accent">$ sudo login</p>
-        <h1 className="mt-1 font-mono text-xl font-semibold">{mode === "login" ? "Admin sign in" : "Reset password"}</h1>
-      </div>
+      <h1 className="font-mono text-xl font-semibold">{mode === "login" ? "Admin sign in" : "Reset password"}</h1>
       <label className="block">
         <span className="mb-1.5 block font-mono text-xs text-muted">email</span>
         <input name="email" type="email" required autoComplete="email" className="input" />

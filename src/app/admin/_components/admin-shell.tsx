@@ -59,7 +59,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     if (!isPublic && auth.status === "signed-out") router.replace("/admin/login");
   }, [auth.status, isPublic, router]);
 
-  if (isPublic) return <div className="grid-bg flex min-h-screen items-center justify-center p-5">{children}</div>;
+  if (isPublic) return <div className="flex min-h-screen items-center justify-center p-5">{children}</div>;
 
   if (auth.status === "loading" || auth.status === "signed-out") {
     return <div className="flex min-h-screen items-center justify-center font-mono text-sm text-muted">authenticating…</div>;
@@ -82,7 +82,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <aside className="border-b border-border bg-surface md:w-56 md:shrink-0 md:border-b-0 md:border-r">
           <div className="flex items-center justify-between px-4 py-4 md:block">
             <Link href="/" className="font-mono text-sm font-semibold">
-              <span className="text-accent">~/</span>admin
+              Admin
             </Link>
             <p className="hidden truncate pt-1 text-xs text-muted md:block">{auth.user.email}</p>
           </div>

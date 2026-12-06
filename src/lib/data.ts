@@ -32,17 +32,9 @@ export async function getProjects(): Promise<Project[]> {
   return data as Project[];
 }
 
+/** One project by slug, taken from the cached list so a project page costs no extra query. */
 export async function getProject(slug: string): Promise<Project | null> {
-  "use cache";
-  cached();
-  const { data, error } = await supabasePublic()
-    .from("projects")
-    .select("*")
-    .eq("published", true)
-    .eq("slug", slug)
-    .maybeSingle();
-  if (error) throw error;
-  return data as Project | null;
+  return (await getProjects()).find((p) => p.slug === slug) ?? null;
 }
 
 export async function getCertificates(): Promise<Certificate[]> {

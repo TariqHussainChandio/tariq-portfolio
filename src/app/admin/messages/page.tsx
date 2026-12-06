@@ -58,7 +58,7 @@ export default function AdminMessagesPage() {
               {open === m.id && (
                 <div className="space-y-4 border-t border-border bg-bg/40 p-4">
                   {m.subject && <p className="font-semibold">{m.subject}</p>}
-                  <p className="whitespace-pre-wrap text-sm text-[#c9d3dd]">{m.body}</p>
+                  <p className="whitespace-pre-wrap text-sm text-fg-soft">{m.body}</p>
                   <div className="flex gap-3">
                     <a
                       className="btn btn-primary"

@@ -1,120 +1,163 @@
-import Image from "next/image";
 import Link from "next/link";
-import { getCertificates, getProfile, getProjects, getSkills } from "@/lib/data";
+import { ArrowRight, Award, Briefcase, Download, GraduationCap, Mail, MapPin, type LucideIcon } from "lucide-react";
+import { getCertificates, getProfile, getProjects, getSkills, getTimeline } from "@/lib/data";
 import { fileUrl } from "@/lib/env";
-import { CertificateCard, EmptyState, ProjectCard, SectionHeading } from "@/components/cards";
+import { tidyCase } from "@/lib/format";
+import { Container, Section } from "@/components/ui";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { ProjectCard } from "@/components/project-card";
+import { CertificateCard } from "@/components/certificate-card";
+import { SkillsSection } from "@/components/skills-section";
 import { SocialLinks } from "@/components/social-links";
-import { ArrowRightIcon, FileIcon, MailIcon } from "@/components/icons";
-import type { Skill } from "@/lib/types";
+import { ContactCta } from "@/components/contact-cta";
+import { HeroPhoto } from "@/components/home/hero-client";
+
+type Highlight = { icon: LucideIcon; label: string; value: string; detail?: string };
+
+const year = (date: string | null) => (date ? date.slice(0, 4) : "Present");
 
 export default async function HomePage() {
-  const [profile, projects, certificates, skills] = await Promise.all([
+  const [profile, projects, certificates, skills, timeline] = await Promise.all([
     getProfile(),
     getProjects(),
     getCertificates(),
     getSkills(),
+    getTimeline(),
   ]);
-  const featured = (projects.filter((p) => p.featured).length ? projects.filter((p) => p.featured) : projects).slice(0, 4);
+  const starred = projects.filter((p) => p.featured);
+  const featured = (starred.length ? starred : projects).slice(0, 4);
   const avatar = fileUrl(profile.avatar_path);
   const resume = fileUrl(profile.resume_path);
+
+  // "At a glance" facts, all from real data: current role or education, latest certificate, location.
+  const work = timeline.find((t) => t.kind === "work");
+  const education = timeline.find((t) => t.kind === "education");
+  const latestCert = certificates.at(-1); // certificates come oldest first
+  const highlights = [
+    work && {
+      icon: Briefcase,
+      label: "Experience",
+      value: work.title,
+      detail: `${work.organization} · ${year(work.start_date)} – ${year(work.end_date)}`,
+    },
+    !work &&
+      education && {
+        icon: GraduationCap,
+        label: "Education",
+        value: education.title,
+        detail: `${education.organization} · ${year(education.start_date)} – ${year(education.end_date)}`,
+      },
+    latestCert && { icon: Award, label: "Latest certification", value: latestCert.title, detail: latestCert.issuer },
+    profile.location && { icon: MapPin, label: "Based in", value: profile.location },
+  ].filter(Boolean) as Highlight[];
+
+  const viewAll = (href: string) => (
+    <Link href={href} className="group inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-accent">
+      View all <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+    </Link>
+  );
 
   return (
     <>
       {/* Hero */}
-      <section className="glow">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 py-20 sm:py-28 md:grid-cols-[1fr_auto]">
-          <div>
-            <p className="caret font-mono text-sm text-accent">whoami</p>
-            <h1 className="mt-3 font-mono text-4xl font-bold tracking-tight sm:text-5xl">{profile.full_name}</h1>
-            {profile.headline && <p className="mt-3 text-lg text-accent-2 sm:text-xl">{profile.headline}</p>}
-            {profile.bio && <p className="mt-5 max-w-2xl whitespace-pre-line text-muted">{profile.bio}</p>}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/projects" className="btn btn-primary">
-                view projects <ArrowRightIcon width={16} height={16} />
-              </Link>
-              <Link href="/contact" className="btn btn-ghost">
-                <MailIcon width={16} height={16} /> contact
-              </Link>
+      <section className="relative overflow-x-clip">
+        <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:py-28">
+          <div className="text-center lg:text-left">
+            <h1 className="fade-up text-5xl font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">{profile.full_name}</h1>
+            {profile.headline && (
+              <p className="fade-up mt-4 text-xl font-medium text-fg-soft sm:text-2xl" style={{ "--delay": "80ms" } as React.CSSProperties}>
+                {tidyCase(profile.headline)}
+              </p>
+            )}
+            {profile.bio && (
+              <div className="fade-up mx-auto mt-6 max-w-2xl lg:mx-0" style={{ "--delay": "160ms" } as React.CSSProperties}>
+                <p className="line-clamp-3 text-lg leading-relaxed text-muted">{profile.bio}</p>
+                <Link href="/about" className="group mt-2 inline-flex items-center gap-1 rounded-md text-sm font-semibold text-accent">
+                  Read more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </Link>
+              </div>
+            )}
+            <div
+              className="fade-up mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+              style={{ "--delay": "240ms" } as React.CSSProperties}
+            >
+              {/* Lead with the projects once there are some; until then, with a way to get in touch. */}
+              {projects.length > 0 ? (
+                <Link href="/projects" className="btn btn-primary group">
+                  View Projects <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </Link>
+              ) : (
+                <Link href="/contact" className="btn btn-primary group">
+                  <Mail className="size-4" aria-hidden /> Get in touch
+                </Link>
+              )}
               {resume && (
-                <a href={resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  <FileIcon width={16} height={16} /> resume
+                <a href={resume} target="_blank" rel="noopener noreferrer" download className="btn btn-ghost">
+                  <Download className="size-4" aria-hidden /> Download Resume
                 </a>
               )}
             </div>
-            <div className="mt-6">
-              <SocialLinks socials={profile.socials} />
+            <div className="fade-up mt-6 flex justify-center lg:justify-start" style={{ "--delay": "300ms" } as React.CSSProperties}>
+              <SocialLinks socials={profile.socials} email={profile.public_email} className="-ml-2" />
             </div>
           </div>
           {avatar && (
-            <div className="relative mx-auto size-44 overflow-hidden rounded-2xl border border-border shadow-[0_0_60px_-15px] shadow-accent/40 sm:size-56">
-              <Image src={avatar} alt={profile.full_name} fill sizes="224px" className="object-cover" priority />
+            <div className="fade-up order-first lg:order-last" style={{ "--delay": "100ms" } as React.CSSProperties}>
+              <HeroPhoto src={avatar} alt={profile.full_name} />
             </div>
           )}
-        </div>
+        </Container>
       </section>
 
-      {/* Featured projects */}
-      <section className="mx-auto max-w-5xl px-5 py-16">
-        <SectionHeading cmd="ls ./projects --featured" title="Featured projects" />
-        {featured.length ? (
-          <div className="grid gap-6 md:grid-cols-2">
-            {featured.map((p) => (
-              <ProjectCard key={p.id} project={p} />
+      {/* At a glance */}
+      {highlights.length > 0 && (
+        <Container>
+          <Stagger as="ul" className="card grid divide-y divide-border sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0">
+            {highlights.map(({ icon: Icon, label, value, detail }) => (
+              <StaggerItem as="li" key={label} className="flex gap-4 p-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent-soft text-accent">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted">{label}</p>
+                  <p className="mt-1 font-semibold leading-snug">{value}</p>
+                  {detail && <p className="mt-0.5 text-sm text-muted">{detail}</p>}
+                </div>
+              </StaggerItem>
             ))}
-          </div>
-        ) : (
-          <EmptyState>No projects published yet.</EmptyState>
-        )}
-        {projects.length > featured.length && (
-          <Link href="/projects" className="mt-8 inline-flex items-center gap-1 font-mono text-sm text-accent hover:underline">
-            all projects <ArrowRightIcon width={14} height={14} />
-          </Link>
-        )}
-      </section>
+          </Stagger>
+        </Container>
+      )}
 
-      {/* Skills */}
-      {skills.length > 0 && (
-        <section className="mx-auto max-w-5xl px-5 py-16">
-          <SectionHeading cmd="cat skills.json" title="Skills" />
-          <SkillGroups skills={skills} />
-        </section>
+      <SkillsSection skills={skills} description="Languages, frameworks and tools I use to build software." />
+
+      {/* Featured projects: hidden until there is something to show. */}
+      {featured.length > 0 && (
+        <Section title="Featured projects" description="A selection of things I've built." action={viewAll("/projects")}>
+          <Stagger as="ul" className="grid gap-6 md:grid-cols-2">
+            {featured.map((p) => (
+              <StaggerItem as="li" key={p.id}>
+                <ProjectCard project={p} />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </Section>
       )}
 
       {/* Certificates */}
       {certificates.length > 0 && (
-        <section className="mx-auto max-w-5xl px-5 py-16">
-          <SectionHeading cmd="ls ./certificates | head -3" title="Certificates" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Section title="Certificates" description="Courses and credentials I've completed." action={viewAll("/certificates")}>
+          <Stagger as="ul" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {certificates.slice(0, 3).map((c) => (
-              <CertificateCard key={c.id} cert={c} />
+              <StaggerItem as="li" key={c.id}>
+                <CertificateCard cert={c} />
+              </StaggerItem>
             ))}
-          </div>
-          <Link href="/certificates" className="mt-8 inline-flex items-center gap-1 font-mono text-sm text-accent hover:underline">
-            all certificates <ArrowRightIcon width={14} height={14} />
-          </Link>
-        </section>
+          </Stagger>
+        </Section>
       )}
-    </>
-  );
-}
 
-function SkillGroups({ skills }: { skills: Skill[] }) {
-  const groups = Map.groupBy(skills, (s) => s.category);
-  return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {[...groups].map(([category, items]) => (
-        <div key={category} className="rounded-xl border border-border bg-surface p-5">
-          <h3 className="mb-3 font-mono text-sm text-accent-2">{`"${category}"`}: [</h3>
-          <ul className="flex flex-wrap gap-2 pl-3">
-            {items.map((s) => (
-              <li key={s.id} className="rounded-md bg-surface-2 px-2.5 py-1 text-sm" title={s.level ? `${s.level}/5` : undefined}>
-                {s.name}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 font-mono text-sm text-accent-2">]</p>
-        </div>
-      ))}
-    </div>
+      <ContactCta />
+    </>
   );
 }
