@@ -1,39 +1,34 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
+import { Mail } from "lucide-react";
 import { Container } from "@/components/ui";
-import { SocialLinks } from "@/components/social-links";
-import { NAV_LINKS } from "@/lib/nav";
+import { GithubIcon } from "@/components/icons";
 import type { Profile } from "@/lib/types";
-import { tidyCase } from "@/lib/format";
 
 export function Footer({ profile }: { profile: Profile }) {
+  const github = profile.socials?.github;
   return (
     <footer className="mt-12 border-t border-border/70 bg-surface/40 backdrop-blur-sm">
-      <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto]">
-        <div>
-          <Link href="/" className="text-lg font-bold tracking-tight">
-            {profile.full_name}
-          </Link>
-          {profile.headline && <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{tidyCase(profile.headline)}</p>}
+      <Container className="flex flex-col items-center justify-between gap-3 py-4 sm:flex-row">
+        <Link href="/" className="font-bold tracking-tight">
+          {profile.full_name}
+        </Link>
+        <div className="flex items-center gap-1 text-sm text-muted">
+          {github && (
+            <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="icon-btn">
+              <GithubIcon width={19} height={19} />
+            </a>
+          )}
+          {profile.public_email && (
+            <a href={`mailto:${profile.public_email}`} aria-label="Email" title="Email" className="icon-btn">
+              <Mail className="size-[19px]" aria-hidden />
+            </a>
+          )}
+          <span className="ml-2">
+            © <CurrentYear /> {profile.full_name}
+          </span>
         </div>
-        <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-            {NAV_LINKS.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="text-muted transition-colors hover:text-accent">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <SocialLinks socials={profile.socials} email={profile.public_email} className="-ml-2 md:ml-0 md:self-start" />
       </Container>
-      <div className="border-t border-border/70">
-        <Container className="py-5 text-center text-sm text-muted md:text-left">
-          © <CurrentYear /> {profile.full_name}
-        </Container>
-      </div>
     </footer>
   );
 }
