@@ -21,15 +21,15 @@ export function Footer({ profile }: { profile: Profile }) {
           <Link href="/contact" className="text-sm font-semibold transition-colors hover:text-accent">
             Contact
           </Link>
-          <div className="mt-1 flex items-center gap-1">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
             {github && (
-              <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="icon-btn">
-                <GithubIcon width={19} height={19} />
+              <a href={github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !px-3 !py-1.5 text-sm">
+                <GithubIcon width={18} height={18} /> GitHub
               </a>
             )}
             {profile.public_email && (
-              <a href={`mailto:${profile.public_email}`} aria-label="Email" title="Email" className="icon-btn">
-                <Mail className="size-[19px]" aria-hidden />
+              <a href={`mailto:${profile.public_email}`} className="btn btn-ghost !px-3 !py-1.5 text-sm">
+                <Mail className="size-[18px]" aria-hidden /> Email
               </a>
             )}
           </div>
