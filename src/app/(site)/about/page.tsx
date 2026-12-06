@@ -67,35 +67,7 @@ export default async function AboutPage() {
 
       <SkillsSection skills={skills} description="Languages, frameworks and tools I use to build software." />
 
-      {facts.length > 0 && (
-        <Section title="Details" description="Quick facts and ways to reach me.">
-          <Stagger as="ul" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {facts.map(({ icon: Icon, label, value, href, external }) => (
-              <StaggerItem as="li" key={label} className="card flex gap-4 p-6">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent-soft text-accent">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted">{label}</p>
-                  <p className="mt-1 break-words font-semibold leading-snug">
-                    {href ? (
-                      <a
-                        href={href}
-                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="hover:text-accent"
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      value
-                    )}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </Section>
-      )}
+      
 
       <ContactCta />
     </>
