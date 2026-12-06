@@ -39,16 +39,13 @@ export default async function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[340px_1fr] lg:gap-16">
           {/* Photo */}
           <aside className="fade-up lg:sticky lg:top-24 lg:self-start">
-            <div className="card overflow-hidden">
+            <div className="mx-auto max-w-[300px] text-center lg:mx-0">
               {avatar && (
-                <div className="relative aspect-square bg-surface-2">
-                  <Image src={avatar} alt={profile.full_name} fill preload sizes="(min-width: 1024px) 340px, 100vw" className="object-cover" />
-                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-surface to-transparent" />
+                <div className="relative aspect-square overflow-hidden rounded-full bg-surface-2 shadow-xl shadow-blue-600/20 ring-4 ring-accent/40">
+                  <Image src={avatar} alt={profile.full_name} fill preload sizes="300px" className="object-cover" />
                 </div>
               )}
-              <div className="p-6">
-                <p className="text-xl font-bold tracking-tight">{profile.full_name}</p>
-              </div>
+              <p className="mt-5 text-xl font-bold tracking-tight">{profile.full_name}</p>
             </div>
           </aside>
 
