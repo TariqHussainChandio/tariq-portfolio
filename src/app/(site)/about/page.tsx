@@ -59,8 +59,8 @@ export default async function AboutPage() {
                 <p className="text-muted">Bio coming soon.</p>
               )}
             </div>
-            {work.length > 0 && <Timeline title="Experience" icon={Briefcase} items={work} />}
             {education.length > 0 && <Timeline title="Education" icon={GraduationCap} items={education} />}
+            {work.length > 0 && <Timeline title="Experience" icon={Briefcase} items={work} />}
           </div>
         </div>
       </Container>
