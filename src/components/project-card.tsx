@@ -25,7 +25,7 @@ export function ProjectCard({ project }: { project: Project }) {
               sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw"
               placeholder="blur"
               blurDataURL={BLUR_DATA_URL}
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-contain transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <div className="grid h-full place-items-center bg-linear-to-br from-blue-500/15 via-sky-500/10 to-cyan-400/10">

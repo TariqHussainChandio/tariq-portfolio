@@ -73,16 +73,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </Reveal>
 
         {cover && (
-          <div className="card relative mt-10 aspect-video overflow-hidden">
+          <div className="card mt-10 overflow-hidden bg-surface-2">
             <Image
               src={cover}
               alt={project.title}
-              fill
+              width={0}
+              height={0}
               preload
               sizes="(min-width: 896px) 832px, 100vw"
               placeholder="blur"
               blurDataURL={BLUR_DATA_URL}
-              className="object-cover"
+              className="h-auto w-full"
             />
           </div>
         )}
@@ -103,17 +104,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                     href={src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="card group relative block aspect-[16/10] overflow-hidden"
+                    className="card group block self-start overflow-hidden bg-surface-2"
                     aria-label={`Open screenshot ${i + 1} of ${project.title}`}
                   >
                     <Image
                       src={src}
                       alt={`${project.title} screenshot ${i + 1}`}
-                      fill
+                      width={0}
+                      height={0}
                       sizes="(min-width: 640px) 416px, 100vw"
                       placeholder="blur"
                       blurDataURL={BLUR_DATA_URL}
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
                     />
                   </a>
                 </StaggerItem>
